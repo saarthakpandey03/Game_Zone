@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Futuristic Green Earth Theme */
+    --background: 220 20% 8%;
+    --foreground: 120 100% 95%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 120 100% 95%;
+
+    --popover: 220 20% 10%;
+    --popover-foreground: 120 100% 95%;
+
+    /* Neon Green Primary */
+    --primary: 120 100% 50%;
+    --primary-foreground: 220 20% 8%;
+    --primary-glow: 120 100% 40%;
+    --primary-light: 120 100% 60%;
+    
+    /* Neon Blue Accent */
+    --accent: 195 100% 50%;
+    --accent-foreground: 220 20% 8%;
+    --accent-glow: 195 100% 40%;
+    --accent-light: 195 100% 60%;
+
+    /* Cyber Secondary */
+    --secondary: 220 20% 15%;
+    --secondary-foreground: 120 100% 95%;
+
+    --muted: 220 20% 20%;
+    --muted-foreground: 120 30% 70%;
+
+    /* Pollution colors for transformation */
+    --pollution: 30 20% 30%;
+    --pollution-dark: 30 20% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    /* Futuristic gradients and effects */
+    --gradient-neon: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    --gradient-earth: linear-gradient(135deg, hsl(var(--primary-glow)), hsl(var(--accent-glow)));
+    --gradient-pollution: linear-gradient(135deg, hsl(var(--pollution)), hsl(var(--pollution-dark)));
+    --glow-primary: 0 0 20px hsl(var(--primary) / 0.5), 0 0 40px hsl(var(--primary) / 0.3);
+    --glow-accent: 0 0 20px hsl(var(--accent) / 0.5), 0 0 40px hsl(var(--accent) / 0.3);
+    --shadow-neon: 0 8px 32px -8px hsl(var(--primary) / 0.3);
+    --transition-glow: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Enhanced Dark Mode with Neon Effects */
+  .dark {
+    --background: 220 20% 5%;
+    --foreground: 120 100% 98%;
+    --card: 220 20% 8%;
+    --card-foreground: 120 100% 98%;
+    --primary: 120 100% 60%;
+    --accent: 195 100% 60%;
+    --glow-primary: 0 0 30px hsl(var(--primary) / 0.7);
+    --glow-accent: 0 0 30px hsl(var(--accent) / 0.7);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/50;
+  }
+}
+
+@layer components {
+  /* Neon glow effects */
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  }
+  
+  /* Lovable pastel gradient text */
+  .text-lovable-gradient {
+    background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 30%, #f0f8ff 50%, #e8f5e8 70%, #f1f8e9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Soft heart glow aura */
+  .text-heart-glow {
+    text-shadow: 
+      0 0 10px rgba(176, 224, 230, 0.5),
+      0 0 20px rgba(240, 248, 255, 0.4),
+      0 0 30px rgba(232, 245, 232, 0.3),
+      0 0 40px rgba(255, 255, 255, 0.2);
+  }
+  
+  /* Gamification elements */
+  .xp-bar {
+    @apply relative overflow-hidden bg-muted rounded-full;
+  }
+  
+  .xp-fill {
+    @apply h-full bg-gradient-to-r from-primary to-accent transition-all duration-1000 ease-out;
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+  }
+  
+  /* 3D card hover effects */
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: var(--transition-glow);
+  }
+  
+  .card-3d:hover {
+    transform: rotateX(5deg) rotateY(5deg) translateZ(10px);
+  }
+  
+  /* Floating animation */
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  /* Pulse glow animation */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: var(--glow-primary); }
+    50% { box-shadow: var(--glow-accent); }
+  }
+}
